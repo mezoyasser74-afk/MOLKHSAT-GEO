@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدفعة بتذاكر | فاينل مستوى تالت</title>
+<meta name="claude:search" content="مكتبة مذاكرة لفاينل المستوى الثالث جغرافيا. تبحث في الملخصات والكتب والأسئلة، تفتحها أو تحملها من جوجل درايف، وتعلّم على ما ذاكرته.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@700;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef6f6;--card:#fff;--ink:#0d3445;--mute:#557582;--line:#cfe3e5;--teal:#0d7f8a;--on:#fff;--gold:#a8781a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#08222d;--card:#0e303d;--ink:#e6f4f4;--mute:#9bbcc3;--line:#1e4a58;--teal:#4fd0d6;--on:#06232c;--gold:#eec35c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#08222d;--card:#0e303d;--ink:#e6f4f4;--mute:#9bbcc3;--line:#1e4a58;--teal:#4fd0d6;--on:#06232c;--gold:#eec35c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif}
+.w{max-width:880px;margin:auto;padding:0 18px}
+header{position:relative;overflow:hidden;padding:48px 0 24px}
+header svg{position:absolute;left:-90px;top:-70px;width:420px;fill:none;stroke:var(--teal);opacity:.28;pointer-events:none}
+h1,h2{font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;line-height:1.35;margin:0}
+h1{font-size:clamp(2.2rem,8vw,4rem)}
+header p{margin:4px 0 20px;color:var(--mute)}
+input{width:100%;font:inherit;padding:13px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button,.b,nav a{font:600 .88rem 'IBM Plex Sans Arabic',Tahoma,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 14px;cursor:pointer;text-decoration:none}
+button[aria-pressed=true],.b.p{background:var(--teal);border-color:var(--teal);color:var(--on)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{margin-bottom:8px}
+section{margin-top:36px}
+h2{font-size:1.6rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:3px solid var(--teal);padding-bottom:4px}
+h2 small{font:400 .85rem 'IBM Plex Sans Arabic',sans-serif;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+li input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
+.n{flex:1 1 240px;min-width:0;overflow-wrap:anywhere;font-weight:600}
+.n span{display:block;font-weight:400;font-size:.8rem;color:var(--mute)}
+li.done .n{color:var(--mute);text-decoration:line-through}
+.a{display:flex;gap:8px;margin-inline-start:auto}
+footer{padding:36px 0;color:var(--mute);font-size:.85rem}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+#gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;gap:16px;text-align:center;padding:24px}
+#gate[hidden]{display:none}
+</style>
+</head>
+<body>
+<div id="gate"><h1>الدفعة بتذاكر</h1><p id="msg">سجّل دخولك عشان تفتح المكتبة.</p><button class="b p" id="in" type="button">ادخل بحساب جوجل</button></div>
+<header>
+<svg viewBox="0 0 400 400" aria-hidden="true"><path d="M200 40c90 0 170 60 160 160s-90 170-180 155S30 280 45 180 120 40 200 40z"/><path d="M200 75c70 0 130 50 125 125s-70 135-140 122S75 260 85 185s55-110 115-110z"/><path d="M202 112c50 0 92 35 88 90s-50 92-100 84-72-50-62-100 34-74 74-74z"/><path d="M203 150c28 0 52 22 48 52s-30 50-55 45-40-28-33-56 20-41 40-41z"/></svg>
+<div class="w">
+<h1>الدفعة بتذاكر</h1>
+<p id="sum">ملخصات ومراجعات فاينل المستوى الثالث</p>
+<div class="row" style="margin-bottom:12px"><span id="who"></span><button id="out" type="button">خروج</button></div>
+<input id="q" type="search" placeholder="ابحث باسم الملف أو المادة" aria-label="بحث">
+<div class="row" id="f"></div>
+</div>
+</header>
+<main class="w"><nav class="row" id="nav" aria-label="المواد"></nav><div id="list"></div></main>
+<footer class="w">علامة «ذاكرته» بتتحفظ في حسابك. ملفات «التفاعلي» حمّلها وافتحها بالمتصفح.</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// الصق هنا بيانات مشروعك من Firebase
+const firebaseConfig={
+  apiKey:"AIzaSyBK1n1hkjUWq20wI1I9GKHFXZI5-qzJpJM",
+  authDomain:"level3-a6d8f.firebaseapp.com",
+  projectId:"level3-a6d8f",
+  appId:"1:257718807057:web:f066929499b3723fdd1fb0"
+};
+</script>
+<script>
+const D=[
+["اساليب ومناهج البحث العلمي",[["أساليب ومناهج البحث الجغرافي.pdf","1M9ZtRvf3RDsWhoAsory_A4SvjY1oxcrP"],["أهم الأسئلة المقالية – GEOG312.html","1_JUlVEtJShI81tDXL7pLew7ZXnjFpmKr"],["بنك أسئلة GEOG312 – أساليب ومناهج البحث الجغرافي.html","1PucxAXrFEpxfU-hTZPVHoW3e9E5TupM0"],["تلخيص اساليب.pdf","1rHLj-ncfdzaRESaKed2fVN3N7Td9GtHA"],["فاينل اساليب.pdf","12d85RsjXycxSBSXyp3OPqt-cKHukakos"],["كبسولة النجاح.pdf","1ySy98aAr7-iDqwqzW8ZBl6kHjEA-jos7"],["مقالي أساليب 1.pdf","1uK2VOf7ObODpV_4p8czGRBOf9XdNDrKl"]]],
+["المساحة الجوية",[["قوانين لحد الميد.jpeg","1OMd0kWaRh1QEeItd62iSnDjKjJ6VXwpc"],["كتاب المساحة الجوية.pdf","1Ke18EMJujSAPAi4iCS-o71oh3ZEfIRoh"]]],
+["تحليل مرئيات فضائية",[["أ التصنيف الموجه 2د.مها سليم.pdf","1UZIASe6s6Cih-Bz4rerezPWaSgUyTfmj"],["اسئلة تحليل.html","1nSTZhW1NRXOVtvLElX5Uw7CnLYzXdYH5"],["التحويلات د. مها سليم.pdf","1QJDjB3p7ZGWOctcesmFfopXxKwR5cuel"],["بداية التحسين الطيفي والمؤشرات النباتية د.مها سليم.pdf","1F1eojmuFg3GmvA-ZJLjFQt6riFzK01Yv"],["تصنيف الصور الفضائية الجزء الأول.pdf","1KSS3JwFp77QJAfgPEi2v4kBpGaLn9LZN"],["تقييم دقة التصنيف ورصد التغيير.pdf","1OO9-IgbPmj6tIj6yx2wvl1ocfR3o9DhJ"],["تلخيص ما بعد الميد.pdf","1pr3B4xX0gvX26LajGs99zC-iVRWN4sF2"],["فاينل تحليل.pdf","1QYK1NG1ufKQo4uNxCFuiTiCLs9EiKwUv"],["مؤشرات المياه والرطوبة د.مها سليم.pdf","1GEeTVVGJrewoSX9iDwkRz_EZyzTGF7u6"],["ملخص تفاعلي_ تحليل المرئيات الفضائية.html","1YmvEX5Xyqf6sJgQKKk5dLWens7DACim2"]]],
+["تعدين وصناعة",[["تلخيص تعدين وصناعة.PDF","1iX9t1ZxHJkpeobv4D99dTAcWMTe7arlY"],["جغرافية التعدين والصناعة – مذاكرة تفاعلية (1).html","1cwF_sw3VVN1KofpCfpNizy2nSGZMswfi"],["فاينل التعدين.pdf","1uTqW6xZzQxp7qzdcQ_WvhoFwvf76HUfE"],["قالب التعدين والصناعة- المساحة - Copy.pdf","1luIhWua7hE9MCl95xhCrGE41bfFZuzZx"]]],
+["جغرافية المدن",[["فاينل المدن.pdf","1VMxdlINM-JrICcXpnyMoKALmpf9qmPQm"],["كتاب جغرافية المدن .pdf","15tn0B4wSjw39WptCM_4jC3FWx8kP4uWp"],["ملخص المدن.pdf","1lo1kwIzG6dKjQwxIkG5CJ6IJMDHFq1Wy"]]],
+["خرائط التوزيعات",[["فاينل توزيعات.pdf","1mVh9bRmXRFdJgLBwY2jRvOOmppu1uIFv"],["كتاب التوزيعات نهائي.pdf","1saPP2SQ9fTU1Baw_mcJ3mhRJ5BkODRUS"],["مقالي توزيعات  -1.pdf","1CltVRw6pMr1U20KiMEFvBvExnUqGSuem"],["ملخص وقوانين توزيعات.pdf","1N82JI6MLV_f75lV1Q5bbS-WotpDLDZwM"],["مميزات وعيوب ١٢ طريقة (1).html","1RfisnjDvm7f9_4VPV5BhV8nSgKyJZb2i"]]],
+["مياه عذبة",[["المحاضرة الأولى  مياه عذبة.pdf","1_K0PE2YBLJ13dPQ_aEuz5AMcgq53wINq"],["المحاضرة الثالثة والرابعة مياه عذبة.pdf","1umEwkJ3Ixdc4Zu9UQ3RdCAbee671gMlV"],["المحاضرة الخامسة مياه عذبة.pdf","1Qbx4NZ1jvq7omK0kyMNibwT5p87S9twk"],["المحاضرة السادسة والسابعة مياه عذبة.pdf","1-YDTG-HHH03zyKPDNZUf5pOzTxVpBhRo"],["الموارد المائية فى مصر.pdf","1RyzoXEUTh04DW-V_zLv-f5YBS7tc6Tuh"],["تلخيص المياه العذبة.pdf","1N-ed5xRfHMKW5vc71MaBTex1Mfi2fDnx"],["فاينل مياه عذبة.pdf","1Qo2mgPNwccZhDWriRcbHxJJ74MPYns3l"]]]
+];
+const T=["الكل","ملخصات","فاينل","أسئلة","تفاعلي","كتب ومحاضرات"];
+const tags=n=>{const t=[];if(/تلخيص|ملخص|كبسولة/.test(n))t.push(T[1]);if(/فاينل/.test(n))t.push(T[2]);if(/سئلة|مقالي/.test(n))t.push(T[3]);if(/\.html$/i.test(n))t.push(T[4]);if(/كتاب|محاضرة/.test(n))t.push(T[5]);return t};
+const $=i=>document.getElementById(i);
+let done={},type=T[0];
+let ref=null;
+const el=(t,p,o)=>{const e=Object.assign(document.createElement(t),o);p.append(e);return e};
+const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+function render(){
+ const q=norm($('q').value.trim());$('list').textContent='';$('nav').textContent='';
+ D.forEach(([s,files],i)=>{
+  const shown=files.filter(([n])=>norm(s+' '+n).includes(q)&&(type===T[0]||tags(n).includes(type)));
+  if(!shown.length)return;
+  el('a',$('nav'),{href:'#s'+i,textContent:s,onclick:e=>{e.preventDefault();$('s'+i).scrollIntoView()}});
+  const sec=el('section',$('list'),{id:'s'+i}),h=el('h2',sec,{textContent:s});
+  const c=el('small',h),count=()=>c.textContent='ذاكرت '+files.filter(f=>done[f[1]]).length+' من '+files.length;count();
+  const ul=el('ul',sec);
+  shown.forEach(([n,id])=>{
+   const li=el('li',ul,{className:done[id]?'done':''});
+   el('input',li,{type:'checkbox',checked:!!done[id],ariaLabel:'ذاكرته: '+n,onchange:e=>{done[id]=e.target.checked;li.className=done[id]?'done':'';count();ref&&ref.set({done}).catch(()=>alert('العلامة ما اتحفظتش، راجع النت وجرّب تاني.'))}});
+   const d=el('div',li,{className:'n',textContent:n.replace(/\.(pdf|html|jpe?g)$/i,'')});
+   el('span',d,{textContent:[n.split('.').pop().toUpperCase(),...tags(n)].filter((v,k,a)=>a.indexOf(v)===k).join('، ')});
+   const a=el('div',li,{className:'a'}),html=/html$/i.test(n),ext={target:'_blank',rel:'noopener'};
+   if(!html)el('a',a,{className:'b p',textContent:'افتح',href:'https://drive.google.com/file/d/'+id+'/view',...ext});
+   el('a',a,{className:html?'b p':'b',textContent:'حمّل',href:'https://drive.google.com/uc?export=download&id='+id,...ext});
+  });
+ });
+ if(!$('list').children.length)el('div',$('list'),{className:'empty',textContent:'مفيش ملفات بالاسم ده. جرّب كلمة تانية أو اختار «الكل».'});
+}
+T.forEach(t=>el('button',$('f'),{textContent:t,type:'button',ariaPressed:String(t===type),onclick:e=>{type=t;[...$('f').children].forEach(b=>b.ariaPressed=String(b===e.target));render()}}));
+$('q').oninput=render;render();
+const say=t=>$('msg').textContent=t;
+if(!window.firebase||firebaseConfig.apiKey==='PASTE_HERE'){say('تسجيل الدخول لسه ما اتظبطش.');$('in').hidden=true}
+else{
+ firebase.initializeApp(firebaseConfig);
+ const auth=firebase.auth(),db=firebase.firestore();
+ $('in').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>say('الدخول ما تمش. افتح الموقع في Chrome أو Safari وجرّب تاني.'));
+ $('out').onclick=()=>auth.signOut();
+ auth.onAuthStateChanged(async u=>{
+  done={};ref=null;$('gate').hidden=!!u;
+  if(u){$('who').textContent='أهلاً '+(u.displayName||u.email);const r=db.collection('users').doc(u.uid);
+   try{done=(await r.get()).data()?.done||{};ref=r}catch(e){alert('معرفناش نجيب علاماتك، حدّث الصفحة.')}}
+  render();
+ });
+}
+</script>
+</body>
+</html>
