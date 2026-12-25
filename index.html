@@ -112,7 +112,7 @@ if(!window.firebase||firebaseConfig.apiKey==='PASTE_HERE'){say('تسجيل ال�
 else{
  firebase.initializeApp(firebaseConfig);
  const auth=firebase.auth(),db=firebase.firestore();
- $('in').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>say('الدخول ما تمش. افتح الموقع في Chrome أو Safari وجرّب تاني.'));
+ $('in').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('الدخول ما تمش. افتح الموقع في Chrome أو Safari وجرّب تاني. ('+e.code+')'));
  $('out').onclick=()=>auth.signOut();
  auth.onAuthStateChanged(async u=>{
   done={};ref=null;$('gate').hidden=!!u;
