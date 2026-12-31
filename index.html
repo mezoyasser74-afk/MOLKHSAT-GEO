@@ -39,6 +39,8 @@ footer{padding:36px 0;color:var(--mute);font-size:.85rem}
 .empty{padding:40px 0;text-align:center;color:var(--mute)}
 #gate{position:fixed;inset:0;z-index:5;background:var(--bg);display:grid;place-content:center;gap:16px;text-align:center;padding:24px}
 #gate[hidden]{display:none}
+summary{display:inline-block;margin-top:8px}
+#admin .row input{flex:1 1 220px;width:auto}
 </style>
 </head>
 <body>
@@ -53,7 +55,8 @@ footer{padding:36px 0;color:var(--mute);font-size:.85rem}
 <div class="row" id="f"></div>
 </div>
 </header>
-<main class="w"><nav class="row" id="nav" aria-label="المواد"></nav><div id="list"></div></main>
+<main class="w"><details id="admin" hidden><summary class="b">إضافة ملف جديد</summary>
+<div class="row"><input id="ms" list="subs" placeholder="المادة (اختار أو اكتب مادة جديدة)"><datalist id="subs"></datalist><input id="mn" placeholder="اسم الملف"><input id="ml" placeholder="لينك الملف من درايف" dir="ltr"><button id="add" class="b p" type="button">ضيف</button></div><p id="am" role="status"></p></details><nav class="row" id="nav" aria-label="المواد"></nav><div id="list"></div></main>
 <footer class="w">علامة «ذاكرته» بتتحفظ في حسابك. ملفات «التفاعلي» حمّلها وافتحها بالمتصفح.</footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -81,7 +84,8 @@ const T=["الكل","ملخصات","فاينل","أسئلة","تفاعلي","ك�
 const tags=n=>{const t=[];if(/تلخيص|ملخص|كبسولة/.test(n))t.push(T[1]);if(/فاينل/.test(n))t.push(T[2]);if(/سئلة|مقالي/.test(n))t.push(T[3]);if(/\.html$/i.test(n))t.push(T[4]);if(/كتاب|محاضرة/.test(n))t.push(T[5]);return t};
 const $=i=>document.getElementById(i);
 let done={},type=T[0];
-let ref=null;
+let ref=null,admin=false,added={};
+const ADMIN='mezo.yasser74@gmail.com',BASE=JSON.stringify(D);
 const el=(t,p,o)=>{const e=Object.assign(document.createElement(t),o);p.append(e);return e};
 const norm=s=>s.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 function render(){
@@ -101,12 +105,25 @@ function render(){
    const a=el('div',li,{className:'a'}),html=/html$/i.test(n),ext={target:'_blank',rel:'noopener'};
    if(!html)el('a',a,{className:'b p',textContent:'افتح',href:'https://drive.google.com/file/d/'+id+'/view',...ext});
    el('a',a,{className:html?'b p':'b',textContent:'حمّل',href:'https://drive.google.com/uc?export=download&id='+id,...ext});
+   if(admin&&added[id])el('button',a,{type:'button',textContent:'امسح',onclick:async()=>{if(!confirm('تمسح «'+n+'»؟'))return;try{await firebase.firestore().collection('materials').doc(id).delete();await load();render()}catch(e){alert('ما اتمسحش: '+e.code)}}});
   });
  });
  if(!$('list').children.length)el('div',$('list'),{className:'empty',textContent:'مفيش ملفات بالاسم ده. جرّب كلمة تانية أو اختار «الكل».'});
 }
 T.forEach(t=>el('button',$('f'),{textContent:t,type:'button',ariaPressed:String(t===type),onclick:e=>{type=t;[...$('f').children].forEach(b=>b.ariaPressed=String(b===e.target));render()}}));
 $('q').oninput=render;render();
+async function load(){
+ D.splice(0,D.length,...JSON.parse(BASE));added={};
+ try{(await firebase.firestore().collection('materials').orderBy('at').get()).forEach(x=>{const m=x.data();let g=D.find(d=>d[0]===m.subject);if(!g)D.push(g=[m.subject,[]]);if(!g[1].some(f=>f[1]===x.id)){g[1].push([m.name,x.id]);added[x.id]=1}})}catch(e){alert('الملفات المضافة ما اتحملتش: '+e.code)}
+ $('subs').textContent='';D.forEach(d=>el('option',$('subs'),{value:d[0]}));
+}
+$('add').onclick=async()=>{
+ const subject=$('ms').value.trim(),link=$('ml').value,id=(link.match(/\/d\/([\w-]+)/)||link.match(/[?&]id=([\w-]+)/)||[])[1];
+ let name=$('mn').value.trim();
+ if(!subject||!name||!id){$('am').textContent='اكتب المادة والاسم، والصق لينك ملف (مش فولدر).';return}
+ if(!/\.(pdf|html|jpe?g)$/i.test(name))name+='.pdf';
+ try{await firebase.firestore().collection('materials').doc(id).set({subject,name,at:Date.now()});await load();render();$('mn').value=$('ml').value='';$('am').textContent='اتضاف ✓'}catch(e){$('am').textContent='ما اتضافش: '+e.code}
+};
 const say=t=>$('msg').textContent=t;
 if(!window.firebase||firebaseConfig.apiKey==='PASTE_HERE'){say('تسجيل الدخول لسه ما اتظبطش.');$('in').hidden=true}
 else{
@@ -115,9 +132,10 @@ else{
  $('in').onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('الدخول ما تمش. افتح الموقع في Chrome أو Safari وجرّب تاني. ('+e.code+')'));
  $('out').onclick=()=>auth.signOut();
  auth.onAuthStateChanged(async u=>{
-  done={};ref=null;$('gate').hidden=!!u;
+  done={};ref=null;$('gate').hidden=!!u;admin=!!u&&u.email===ADMIN;$('admin').hidden=!admin;
   if(u){$('who').textContent='أهلاً '+(u.displayName||u.email);const r=db.collection('users').doc(u.uid);
-   try{done=(await r.get()).data()?.done||{};ref=r}catch(e){alert('معرفناش نجيب علاماتك، حدّث الصفحة.')}}
+   try{done=(await r.get()).data()?.done||{};ref=r}catch(e){alert('معرفناش نجيب علاماتك، حدّث الصفحة.')}
+   await load()}
   render();
  });
 }
